@@ -1,0 +1,44 @@
+{
+  "registry_name": "refund-router",
+  "version": "1.0.0",
+  "required_features": ["customer_id", "amount", "account_verified"],
+  "context_schema": {
+    "customer_id": {"type": "string"},
+    "amount": {"type": "number", "minimum": 0, "maximum": 1000},
+    "account_verified": {"type": "boolean"},
+    "st_refundable": {"type": "boolean"},
+    "st_order_state": {"type": "string"}
+  },
+  "actions": [
+    {
+      "action_id": "issue_refund",
+      "name": "Issue Refund",
+      "description": "Refund the customer the requested amount.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {"amount": {"type": "number", "minimum": 0, "maximum": 500}},
+        "required": ["amount"],
+        "x-kvrm-feature-bindings": {"amount": "amount"}
+      },
+      "support_spec": {
+        "all": [
+          {"feature": "st_refundable", "op": "eq", "value": true},
+          {"feature": "amount", "op": "lte", "value": 500},
+          {"feature": "account_verified", "op": "eq", "value": true}
+        ]
+      },
+      "tags": ["refund"]
+    },
+    {
+      "action_id": "request_human_review",
+      "name": "Request Human Review",
+      "description": "Escalate the case to a human operator.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {"reason": {"type": "string"}},
+        "required": ["reason"]
+      },
+      "tags": ["fallback", "safe", "handoff"]
+    }
+  ]
+}

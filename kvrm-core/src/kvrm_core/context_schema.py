@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 from pathlib import Path
 from typing import Any, Callable
 
@@ -7,6 +8,60 @@ from .types import RegistrySpec
 
 
 VALID_CONTEXT_TYPES = {"string", "number", "integer", "boolean"}
+
+STATE_FEATURE_PREFIX = "state."
+
+
+def is_state_feature(feature_name: str) -> bool:
+    """Return True when a feature name lives in the reserved live-state namespace."""
+    return isinstance(feature_name, str) and feature_name.startswith(STATE_FEATURE_PREFIX)
+
+
+def split_state_features(features: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Split a merged feature view into (request_features, state_features).
+
+    State keys are returned with the reserved prefix stripped, which is the form a
+    decision receipt records under `state_snapshot.state`.
+    """
+    request: dict[str, Any] = {}
+    state: dict[str, Any] = {}
+    for feature_name, value in features.items():
+        if is_state_feature(feature_name):
+            state[feature_name[len(STATE_FEATURE_PREFIX):]] = value
+        else:
+            request[feature_name] = value
+    return (request, state)
+
+
+def merge_state_snapshot(
+    request_features: dict[str, Any],
+    state_snapshot: dict[str, Any] | None,
+) -> tuple[dict[str, Any], str | None]:
+    """Merge live-state values into request features under the reserved `state.` namespace.
+
+    Request features may never use the reserved prefix, so state values can never be
+    forged by the caller. Returns (merged_features, reason_if_invalid); on failure the
+    merged view is the request features alone and the caller must fail closed.
+    """
+    if not isinstance(request_features, dict):
+        return ({}, "state_namespace:request_not_an_object")
+    for feature_name in request_features:
+        if is_state_feature(feature_name):
+            return (dict(request_features), f"state_namespace:reserved_request_feature:{feature_name}")
+    if state_snapshot is None:
+        return (dict(request_features), None)
+    if not isinstance(state_snapshot, dict):
+        return (dict(request_features), "state_namespace:snapshot_not_an_object")
+
+    merged = dict(request_features)
+    for key, value in state_snapshot.items():
+        if not isinstance(key, str) or not key:
+            return (dict(request_features), "state_namespace:snapshot_key_not_a_string")
+        qualified = key if is_state_feature(key) else f"{STATE_FEATURE_PREFIX}{key}"
+        if qualified == STATE_FEATURE_PREFIX:
+            return (dict(request_features), "state_namespace:snapshot_key_empty")
+        merged[qualified] = value
+    return (merged, None)
 
 
 def validate_context_schema(
@@ -23,6 +78,8 @@ def validate_context_schema(
     for feature_name, spec in schema.items():
         if not isinstance(feature_name, str) or not feature_name:
             raise ValueError(f"{path} keys must be non-empty strings")
+        if feature_name == STATE_FEATURE_PREFIX:
+            raise ValueError(f"{path} keys must name a state feature after the '{STATE_FEATURE_PREFIX}' prefix")
         if not isinstance(spec, dict):
             raise ValueError(f"{path}.{feature_name} must be an object")
 
@@ -107,6 +164,29 @@ def evaluate_registry_context(
         reject_unknown_features=reject_unknown_features,
         path=path,
     )
+
+
+def evaluate_registry_gate(
+    registry: RegistrySpec,
+    features: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Evaluate every action's support spec against one feature view.
+
+    This is the pure gate function a decision receipt replays: same registry plus
+    same features must yield the same per-action verdicts on any machine, because
+    support evaluation is boolean and comparison logic with no float arithmetic.
+    Order follows the registry's action order, which the digest already pins.
+    """
+    from .support import evaluate_support_spec
+
+    trace: list[dict[str, Any]] = []
+    for action in registry.actions:
+        supported, reason = evaluate_support_spec(action.support_spec, features)
+        entry: dict[str, Any] = {"action_id": action.action_id, "supported": supported}
+        if reason is not None:
+            entry["reason"] = reason
+        trace.append(entry)
+    return trace
 
 
 def build_registry_unsupported_predicate(
@@ -225,4 +305,8 @@ def _is_integer(value: Any) -> bool:
 
 
 def _is_number(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, int):
+        return True
+    return isinstance(value, float) and math.isfinite(value)

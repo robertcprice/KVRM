@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from kvrm_core.execution import DictionaryExecutor
 from kvrm_core.registry import load_registry
 from kvrm_core.types import ActionSpec, DecisionCandidate, ExecutionStatus, RegistrySpec
@@ -24,6 +26,64 @@ def test_missing_required_parameter_is_rejected():
     assert result.valid is False
 
 
+@pytest.mark.parametrize("reason", [123, True, float("nan"), float("inf")])
+def test_parameter_schema_rejects_wrong_or_non_finite_string_values(reason):
+    registry = load_registry(REGISTRY_PATH)
+    validator = DeterministicValidator(registry)
+    result = validator.validate(
+        DecisionCandidate(
+            action_id="request_human_review",
+            confidence=1.0,
+            parameters={"reason": reason},
+        )
+    )
+    assert result.valid is False
+    assert result.reason == "invalid_parameter:reason"
+
+
+def test_default_empty_parameter_schema_rejects_unknown_parameters():
+    registry = load_registry(REGISTRY_PATH)
+    validator = DeterministicValidator(registry)
+    result = validator.validate(
+        DecisionCandidate(
+            action_id="allow_low_risk",
+            confidence=1.0,
+            parameters={"unregistered": "value"},
+        ),
+        features={"risk": "low", "anomaly": 0.1},
+    )
+    assert result.valid is False
+    assert result.reason == "unexpected_parameter:unregistered"
+
+
+def test_malformed_parameter_schema_fails_closed():
+    registry = RegistrySpec(
+        registry_name="malformed-parameter-schema",
+        version="1.0.0",
+        actions=[
+            ActionSpec(
+                action_id="action",
+                name="Action",
+                description="Malformed schema probe.",
+                parameters_schema={
+                    "type": "object",
+                    "properties": {"value": {"type": "unsupported"}},
+                    "required": ["value"],
+                },
+            )
+        ],
+    )
+    result = DeterministicValidator(registry).validate(
+        DecisionCandidate(
+            action_id="action",
+            confidence=1.0,
+            parameters={"value": "anything"},
+        )
+    )
+    assert result.valid is False
+    assert result.reason == "invalid_parameter:value"
+
+
 def test_support_spec_rejects_semantically_unsupported_action():
     registry = load_registry(REGISTRY_PATH)
     validator = DeterministicValidator(registry)
@@ -33,6 +93,16 @@ def test_support_spec_rejects_semantically_unsupported_action():
     )
     assert result.valid is False
     assert result.reason and result.reason.startswith("unsupported_features:")
+
+
+def test_support_constrained_action_rejects_missing_features_instead_of_skipping_support():
+    registry = load_registry(REGISTRY_PATH)
+    validator = DeterministicValidator(registry)
+    result = validator.validate(
+        DecisionCandidate(action_id="allow_low_risk", confidence=1.0)
+    )
+    assert result.valid is False
+    assert result.reason == "missing_features"
 
 
 def test_valid_action_executes_through_deterministic_executor():

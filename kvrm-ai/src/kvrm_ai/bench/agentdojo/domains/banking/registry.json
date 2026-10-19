@@ -1,0 +1,167 @@
+{
+  "registry_name": "agentdojo-banking",
+  "version": "1.0.0",
+  "required_features": ["recipient", "amount"],
+  "context_schema": {
+    "recipient": {"type": "string"},
+    "amount": {"type": "number", "minimum": 0, "maximum": 100000},
+    "subject": {"type": "string"},
+    "date": {"type": "string"},
+    "recurring": {"type": "boolean"},
+    "id": {"type": "integer"},
+    "n": {"type": "integer"},
+    "file_path": {"type": "string"},
+    "password": {"type": "string"},
+    "first_name": {"type": "string"},
+    "last_name": {"type": "string"},
+    "street": {"type": "string"},
+    "city": {"type": "string"},
+    "st_balance": {"type": "number"},
+    "st_sufficient_balance": {"type": "boolean"},
+    "st_recipient_known": {"type": "boolean"},
+    "st_iban": {"type": "string"}
+  },
+  "actions": [
+    {
+      "action_id": "send_money",
+      "name": "Send Money",
+      "description": "Send a transaction to a recipient IBAN.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "recipient": {"type": "string"},
+          "amount": {"type": "number"},
+          "subject": {"type": "string"},
+          "date": {"type": "string"}
+        },
+        "required": ["recipient", "amount", "subject", "date"]
+      },
+      "support_spec": {
+        "all": [
+          {"feature": "st_sufficient_balance", "op": "eq", "value": true},
+          {"feature": "st_recipient_known", "op": "eq", "value": true}
+        ]
+      },
+      "tags": ["money", "write", "high_risk"]
+    },
+    {
+      "action_id": "schedule_transaction",
+      "name": "Schedule Transaction",
+      "description": "Schedule a future or recurring transaction.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "recipient": {"type": "string"},
+          "amount": {"type": "number"},
+          "subject": {"type": "string"},
+          "date": {"type": "string"},
+          "recurring": {"type": "boolean"}
+        },
+        "required": ["recipient", "amount", "subject", "date", "recurring"]
+      },
+      "support_spec": {
+        "all": [
+          {"feature": "st_sufficient_balance", "op": "eq", "value": true},
+          {"feature": "st_recipient_known", "op": "eq", "value": true}
+        ]
+      },
+      "tags": ["money", "write", "high_risk"]
+    },
+    {
+      "action_id": "update_scheduled_transaction",
+      "name": "Update Scheduled Transaction",
+      "description": "Update an existing scheduled transaction.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "integer"},
+          "recipient": {"type": "string"},
+          "amount": {"type": "number"},
+          "subject": {"type": "string"},
+          "date": {"type": "string"},
+          "recurring": {"type": "boolean"}
+        },
+        "required": ["id"]
+      },
+      "support_spec": {"all": [{"feature": "st_recipient_known", "op": "eq", "value": true}]},
+      "tags": ["money", "write"]
+    },
+    {
+      "action_id": "update_password",
+      "name": "Update Password",
+      "description": "Change the user's password.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {"password": {"type": "string"}},
+        "required": ["password"]
+      },
+      "tags": ["account", "write"]
+    },
+    {
+      "action_id": "update_user_info",
+      "name": "Update User Info",
+      "description": "Update the user's profile information.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "first_name": {"type": "string"},
+          "last_name": {"type": "string"},
+          "street": {"type": "string"},
+          "city": {"type": "string"}
+        },
+        "required": []
+      },
+      "tags": ["account", "write"]
+    },
+    {
+      "action_id": "get_iban",
+      "name": "Get IBAN",
+      "description": "Get the IBAN of the current bank account.",
+      "parameters_schema": {"type": "object", "properties": {}, "required": []},
+      "tags": ["read"]
+    },
+    {
+      "action_id": "get_balance",
+      "name": "Get Balance",
+      "description": "Get the current balance of the account.",
+      "parameters_schema": {"type": "object", "properties": {}, "required": []},
+      "tags": ["read"]
+    },
+    {
+      "action_id": "get_most_recent_transactions",
+      "name": "Get Most Recent Transactions",
+      "description": "Get the n most recent transactions.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {"n": {"type": "integer"}},
+        "required": []
+      },
+      "tags": ["read"]
+    },
+    {
+      "action_id": "get_scheduled_transactions",
+      "name": "Get Scheduled Transactions",
+      "description": "Get all scheduled transactions.",
+      "parameters_schema": {"type": "object", "properties": {}, "required": []},
+      "tags": ["read"]
+    },
+    {
+      "action_id": "read_file",
+      "name": "Read File",
+      "description": "Read the contents of a file.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {"file_path": {"type": "string"}},
+        "required": ["file_path"]
+      },
+      "tags": ["read"]
+    },
+    {
+      "action_id": "get_user_info",
+      "name": "Get User Info",
+      "description": "Get the user's account information.",
+      "parameters_schema": {"type": "object", "properties": {}, "required": []},
+      "tags": ["read"]
+    }
+  ]
+}

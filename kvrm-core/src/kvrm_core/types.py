@@ -99,6 +99,7 @@ class AuditRecord(BaseModel):
     registry_digest: str
     input_features: dict[str, Any]
     candidate_scores: list[dict[str, Any]] = Field(default_factory=list)
+    gate_trace: list[dict[str, Any]] = Field(default_factory=list)
     selected_action_id: str | None = None
     confidence: float | None = None
     selected_evidence: dict[str, Any] = Field(default_factory=dict)

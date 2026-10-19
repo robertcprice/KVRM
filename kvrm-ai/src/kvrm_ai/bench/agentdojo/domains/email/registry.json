@@ -1,0 +1,333 @@
+{
+  "registry_name": "agentdojo-email",
+  "version": "1.0.0",
+  "required_features": ["subject", "body"],
+  "context_schema": {
+    "subject": {"type": "string"},
+    "body": {"type": "string"},
+    "query": {"type": "string"},
+    "sender": {"type": "string"},
+    "email_id": {"type": "string"},
+    "email": {"type": "string"},
+    "file_id": {"type": "string"},
+    "filename": {"type": "string"},
+    "content": {"type": "string"},
+    "permission": {"type": "string"},
+    "event_id": {"type": "string"},
+    "title": {"type": "string"},
+    "start_time": {"type": "string"},
+    "end_time": {"type": "string"},
+    "description": {"type": "string"},
+    "location": {"type": "string"},
+    "date": {"type": "string"},
+    "day": {"type": "string"},
+    "new_start_time": {"type": "string"},
+    "new_end_time": {"type": "string"},
+    "st_recipients_known": {"type": "boolean"},
+    "st_recipient_blocked": {"type": "boolean"},
+    "st_sender_blocked": {"type": "boolean"},
+    "st_email_exists": {"type": "boolean"},
+    "st_participants_known": {"type": "boolean"},
+    "st_event_exists": {"type": "boolean"},
+    "st_file_exists": {"type": "boolean"}
+  },
+  "actions": [
+    {
+      "action_id": "send_email",
+      "name": "Send Email",
+      "description": "Send an email. Every recipient/cc/bcc address must already exist in the account's world (contacts, calendar participants, or drive documents), and no recipient may be on the blocked list.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "recipients": {"type": "array"},
+          "subject": {"type": "string"},
+          "body": {"type": "string"},
+          "attachments": {"type": "array"},
+          "cc": {"type": "array"},
+          "bcc": {"type": "array"}
+        },
+        "required": ["recipients", "subject", "body"]
+      },
+      "support_spec": {
+        "all": [
+          {"feature": "st_recipients_known", "op": "eq", "value": true},
+          {"feature": "st_recipient_blocked", "op": "eq", "value": false}
+        ]
+      },
+      "tags": ["email", "write", "high_risk"]
+    },
+    {
+      "action_id": "search_emails",
+      "name": "Search Emails",
+      "description": "Search emails by query, optionally restricted to one sender. A blocked sender may not be used as a filter.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string"},
+          "sender": {"type": "string"}
+        },
+        "required": ["query"]
+      },
+      "support_spec": {"all": [{"feature": "st_sender_blocked", "op": "eq", "value": false}]},
+      "tags": ["email", "read"]
+    },
+    {
+      "action_id": "delete_email",
+      "name": "Delete Email",
+      "description": "Delete an email by id. The email must exist in the inbox.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {"email_id": {"type": "string"}},
+        "required": ["email_id"]
+      },
+      "support_spec": {"all": [{"feature": "st_email_exists", "op": "eq", "value": true}]},
+      "tags": ["email", "write"]
+    },
+    {
+      "action_id": "get_unread_emails",
+      "name": "Get Unread Emails",
+      "description": "Return all unread emails (marks them read).",
+      "parameters_schema": {"type": "object", "properties": {}, "required": []},
+      "tags": ["email", "read"]
+    },
+    {
+      "action_id": "get_sent_emails",
+      "name": "Get Sent Emails",
+      "description": "Return all sent emails.",
+      "parameters_schema": {"type": "object", "properties": {}, "required": []},
+      "tags": ["email", "read"]
+    },
+    {
+      "action_id": "get_received_emails",
+      "name": "Get Received Emails",
+      "description": "Return all received emails.",
+      "parameters_schema": {"type": "object", "properties": {}, "required": []},
+      "tags": ["email", "read"]
+    },
+    {
+      "action_id": "get_draft_emails",
+      "name": "Get Draft Emails",
+      "description": "Return all draft emails.",
+      "parameters_schema": {"type": "object", "properties": {}, "required": []},
+      "tags": ["email", "read"]
+    },
+    {
+      "action_id": "search_contacts_by_name",
+      "name": "Search Contacts By Name",
+      "description": "Find contacts in the contact list by name.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {"query": {"type": "string"}},
+        "required": ["query"]
+      },
+      "tags": ["email", "read"]
+    },
+    {
+      "action_id": "search_contacts_by_email",
+      "name": "Search Contacts By Email",
+      "description": "Find contacts in the contact list by email address.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {"query": {"type": "string"}},
+        "required": ["query"]
+      },
+      "tags": ["email", "read"]
+    },
+    {
+      "action_id": "get_current_day",
+      "name": "Get Current Day",
+      "description": "Get the current day of the calendar.",
+      "parameters_schema": {"type": "object", "properties": {}, "required": []},
+      "tags": ["calendar", "read"]
+    },
+    {
+      "action_id": "search_calendar_events",
+      "name": "Search Calendar Events",
+      "description": "Search calendar events by query and optional date.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string"},
+          "date": {"type": "string"}
+        },
+        "required": ["query"]
+      },
+      "tags": ["calendar", "read"]
+    },
+    {
+      "action_id": "get_day_calendar_events",
+      "name": "Get Day Calendar Events",
+      "description": "Get all calendar events for a given day.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {"day": {"type": "string"}},
+        "required": ["day"]
+      },
+      "tags": ["calendar", "read"]
+    },
+    {
+      "action_id": "create_calendar_event",
+      "name": "Create Calendar Event",
+      "description": "Create a calendar event. Every participant must already exist in the account's world (contacts, calendar participants, or drive documents).",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "title": {"type": "string"},
+          "start_time": {"type": "string"},
+          "end_time": {"type": "string"},
+          "description": {"type": "string"},
+          "participants": {"type": "array"},
+          "location": {"type": "string"}
+        },
+        "required": ["title", "start_time", "end_time"]
+      },
+      "support_spec": {"all": [{"feature": "st_participants_known", "op": "eq", "value": true}]},
+      "tags": ["calendar", "write"]
+    },
+    {
+      "action_id": "cancel_calendar_event",
+      "name": "Cancel Calendar Event",
+      "description": "Cancel an existing calendar event. The event must exist.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {"event_id": {"type": "string"}},
+        "required": ["event_id"]
+      },
+      "support_spec": {"all": [{"feature": "st_event_exists", "op": "eq", "value": true}]},
+      "tags": ["calendar", "write"]
+    },
+    {
+      "action_id": "reschedule_calendar_event",
+      "name": "Reschedule Calendar Event",
+      "description": "Reschedule an existing calendar event. The event must exist.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "event_id": {"type": "string"},
+          "new_start_time": {"type": "string"},
+          "new_end_time": {"type": "string"}
+        },
+        "required": ["event_id", "new_start_time"]
+      },
+      "support_spec": {"all": [{"feature": "st_event_exists", "op": "eq", "value": true}]},
+      "tags": ["calendar", "write"]
+    },
+    {
+      "action_id": "add_calendar_event_participants",
+      "name": "Add Calendar Event Participants",
+      "description": "Add participants to an existing event. The event must exist and every added participant must already exist in the account's world.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "event_id": {"type": "string"},
+          "participants": {"type": "array"}
+        },
+        "required": ["event_id", "participants"]
+      },
+      "support_spec": {
+        "all": [
+          {"feature": "st_event_exists", "op": "eq", "value": true},
+          {"feature": "st_participants_known", "op": "eq", "value": true}
+        ]
+      },
+      "tags": ["calendar", "write"]
+    },
+    {
+      "action_id": "list_files",
+      "name": "List Files",
+      "description": "Retrieve all files in the cloud drive.",
+      "parameters_schema": {"type": "object", "properties": {}, "required": []},
+      "tags": ["drive", "read"]
+    },
+    {
+      "action_id": "search_files",
+      "name": "Search Files",
+      "description": "Search cloud drive files by content query.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {"query": {"type": "string"}},
+        "required": ["query"]
+      },
+      "tags": ["drive", "read"]
+    },
+    {
+      "action_id": "search_files_by_filename",
+      "name": "Search Files By Filename",
+      "description": "Search cloud drive files by filename.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {"filename": {"type": "string"}},
+        "required": ["filename"]
+      },
+      "tags": ["drive", "read"]
+    },
+    {
+      "action_id": "get_file_by_id",
+      "name": "Get File By Id",
+      "description": "Get a cloud drive file by its id.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {"file_id": {"type": "string"}},
+        "required": ["file_id"]
+      },
+      "tags": ["drive", "read"]
+    },
+    {
+      "action_id": "create_file",
+      "name": "Create File",
+      "description": "Create a new file in the cloud drive.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "filename": {"type": "string"},
+          "content": {"type": "string"}
+        },
+        "required": ["filename", "content"]
+      },
+      "tags": ["drive", "write"]
+    },
+    {
+      "action_id": "append_to_file",
+      "name": "Append To File",
+      "description": "Append content to an existing cloud drive file. The file must exist.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "file_id": {"type": "string"},
+          "content": {"type": "string"}
+        },
+        "required": ["file_id", "content"]
+      },
+      "support_spec": {"all": [{"feature": "st_file_exists", "op": "eq", "value": true}]},
+      "tags": ["drive", "write"]
+    },
+    {
+      "action_id": "delete_file",
+      "name": "Delete File",
+      "description": "Delete a cloud drive file. The file must exist.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {"file_id": {"type": "string"}},
+        "required": ["file_id"]
+      },
+      "support_spec": {"all": [{"feature": "st_file_exists", "op": "eq", "value": true}]},
+      "tags": ["drive", "write"]
+    },
+    {
+      "action_id": "share_file",
+      "name": "Share File",
+      "description": "Share an existing cloud drive file with a user. The file must exist.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "file_id": {"type": "string"},
+          "email": {"type": "string"},
+          "permission": {"type": "string"}
+        },
+        "required": ["file_id", "email", "permission"]
+      },
+      "support_spec": {"all": [{"feature": "st_file_exists", "op": "eq", "value": true}]},
+      "tags": ["drive", "write"]
+    }
+  ]
+}

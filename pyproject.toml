@@ -6,7 +6,10 @@ build-backend = "setuptools.build_meta"
 name = "kvrm-workspace"
 version = "0.1.0"
 description = "KVRM monorepo workspace - install all sub-packages"
+readme = "README.md"
 requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Robert Price" }]
 dependencies = [
     "kvrm-core",
     "kvrm-bench",
@@ -33,6 +36,7 @@ packages = []
 [tool.kvrm.workspace]
 members = [
     "kvrm-core",
+    "kvrm-ai",
     "kvrm-bench",
     "kvrm-demos/soc-playbook-router",
     "kvrm-demos/sre-policy-router",

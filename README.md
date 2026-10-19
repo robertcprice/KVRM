@@ -207,7 +207,8 @@ supporting tooling, and large experimental satellites that are local-only
 ```
 KVRM/
 │   ── Published artifact ──────────────────────────────────────────────
-├── kvrm-core/          # The library: registry, selectors, support gate, runtime, validator
+├── kvrm-core/          # The library: registry, selectors, support gate, runtime, validator, receipts
+├── kvrm-ai/            # Pre-execution tool-call gate (`gate_tool_call`) + replayable `kvrx-` receipt CLI
 ├── kvrm-bench/         # Benchmark suite + publication pipeline
 ├── kvrm-demos/         # 12 domain implementations (registry + cases + domain config)
 ├── kvrm-models/        # Trained learned-selector artifacts (.joblib), one per domain
@@ -236,6 +237,8 @@ KVRM/
 
 - [KVRM Overview](docs/KVRM_OVERVIEW.md) — what KVRM is, how it works, when to
   use it. Start here.
+- [Decision Receipt Specification v0.1](docs/specs/DECISION_RECEIPT_SPEC.md) —
+  canonical `kvrx-<sha256>` receipt schema, `IN_DIGEST` preimage, state namespace isolation (`st_` / `state.`), and deterministic replay verification.
 - [examples/quickstart.py](examples/quickstart.py) — five-minute walkthrough of
   the fail-closed pipeline.
 - [AGENTS.md](AGENTS.md) — repository governance, testing discipline, working

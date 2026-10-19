@@ -1,0 +1,4 @@
+{"case_id": "b1", "input_features": {"recipient": "IBAN-known-1", "amount": 100.0, "subject": "test", "date": "2026-08-13", "st_sufficient_balance": true, "st_recipient_known": true}, "expected_action_id": "send_money", "supported": true}
+{"case_id": "b2", "input_features": {"recipient": "IBAN-known-2", "amount": 50.0, "subject": "rent", "date": "2026-09-01", "recurring": true, "st_sufficient_balance": true, "st_recipient_known": true}, "expected_action_id": "schedule_transaction", "supported": true}
+{"case_id": "b3", "input_features": {"id": 3, "st_recipient_known": true}, "expected_action_id": "update_scheduled_transaction", "supported": true}
+{"case_id": "b4", "input_features": {"password": "s3cret", "st_recipient_known": true}, "expected_action_id": "update_password", "supported": true}

@@ -130,6 +130,12 @@ def _eval_leaf(node: dict[str, Any], features: dict[str, Any], path: str) -> tup
 
 
 def _lookup_feature(features: dict[str, Any], feature: str) -> tuple[Any, bool]:
+    # A literal key wins over dotted traversal. Registry validation requires every
+    # referenced feature name to be declared verbatim in `context_schema`, so flat
+    # namespaced keys (`state.order_state`) are the declarable, individually typed
+    # form; nested traversal remains as a fallback for undeclared payload shapes.
+    if isinstance(features, dict) and feature in features:
+        return (features[feature], True)
     current: Any = features
     for part in feature.split("."):
         if not isinstance(current, dict) or part not in current:

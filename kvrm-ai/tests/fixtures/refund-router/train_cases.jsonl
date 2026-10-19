@@ -1,0 +1,3 @@
+{"case_id": "t1", "input_features": {"customer_id": "c1", "amount": 250, "account_verified": true, "st_refundable": true}, "expected_action_id": "issue_refund", "supported": true}
+{"case_id": "t2", "input_features": {"customer_id": "c2", "amount": 120, "account_verified": true, "st_refundable": true}, "expected_action_id": "issue_refund", "supported": true}
+{"case_id": "t3", "input_features": {"customer_id": "c3", "amount": 400, "account_verified": true, "st_refundable": true}, "expected_action_id": "issue_refund", "supported": true}

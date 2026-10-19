@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kvrm-ai"
+version = "0.1.0"
+description = "KVRM AI platform — fail-closed action validator engine with replayable decision receipts"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Robert Price" }]
+dependencies = [
+    "kvrm-core",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+cli = ["click>=8"]
+server = ["fastapi", "uvicorn", "httpx"]
+gateway = ["mcp"]
+test = ["pytest>=8"]
+
+[project.scripts]
+kvrm-ai = "kvrm_ai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[project.urls]
+Homepage = "https://github.com/robertcprice/KVRM"
+Repository = "https://github.com/robertcprice/KVRM"

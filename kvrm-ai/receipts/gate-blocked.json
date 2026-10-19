@@ -1,0 +1,91 @@
+{
+  "anchors": [],
+  "candidates": [],
+  "canonical": {
+    "excluded_from_digest": [
+      "produced_by",
+      "signatures",
+      "anchors",
+      "canonical"
+    ],
+    "float_quantization": "q6",
+    "in_digest": [
+      "receipt_version",
+      "decision",
+      "state_snapshot",
+      "registry",
+      "runtime_config",
+      "candidates",
+      "gate_trace",
+      "verdict",
+      "execution"
+    ],
+    "serializer": "kvrm-ai-receipt-0.1"
+  },
+  "decision": {
+    "case_id": "gate-blocked",
+    "input_features": {
+      "account_verified": true,
+      "amount": 250,
+      "customer_id": "c1"
+    },
+    "proposed_action": "issue_refund",
+    "proposed_parameters": {
+      "amount": 250
+    },
+    "requested_at": null
+  },
+  "execution": {
+    "output_hash": null,
+    "reason": "unsupported_features:support_spec.all[0]:st_refundable:eq",
+    "status": "not_executed"
+  },
+  "gate_trace": {
+    "admissible_count": 1,
+    "evaluated": [
+      {
+        "action_id": "issue_refund",
+        "passed": false,
+        "reason": "support_spec.all[0]:st_refundable:eq"
+      },
+      {
+        "action_id": "request_human_review",
+        "passed": true
+      }
+    ],
+    "status": "passed"
+  },
+  "produced_by": "kvrm-ai/0.1.0",
+  "receipt_id": "kvrx-3752c8431bbbb8116a2f336b132167bcf4f7793b847859a9703ed26640ea1fc6",
+  "receipt_version": "0.1",
+  "registry": {
+    "digest": "591a5bf0612deda74788948b508664ff0e4c57cf5fc0d840ad738189fa14aa4d",
+    "registry_name": "refund-router",
+    "version": "1.0.0"
+  },
+  "runtime_config": {
+    "calibrator": {
+      "name": "EvidenceFusionCalibrator"
+    },
+    "config_digest": "98209102ac44c2e9ba00f0a17397bebd23d03acc9690171126936cc480293127",
+    "fallback_action_id": "request_human_review",
+    "threshold": 0.6
+  },
+  "signatures": [],
+  "state_snapshot": {
+    "state": {
+      "order_state": "shipped",
+      "refundable": false
+    }
+  },
+  "verdict": {
+    "action_id": "issue_refund",
+    "allowed": false,
+    "confidence_met": false,
+    "confidence_q6": null,
+    "reason": "unsupported_features:support_spec.all[0]:st_refundable:eq",
+    "status": "blocked",
+    "support_passed": false,
+    "validation_reason": null
+  }
+}

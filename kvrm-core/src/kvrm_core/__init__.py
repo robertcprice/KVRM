@@ -9,13 +9,19 @@ from .types import (
     AuditRecord,
     CaseRecord,
 )
+from .receipt import build_receipt, canonical_json, canonical_sha256, quantize_q6, verify_receipt
 from .registry import load_registry, compute_registry_digest, validate_registry
 from .runtime import KVRMRuntime
 from .selectors import EvidenceFusionHybridSelector, RegistrySemanticSelector, SupportAwarePrototypeSelector
 from .context_schema import (
+    STATE_FEATURE_PREFIX,
     build_registry_unsupported_predicate,
     evaluate_registry_context,
+    evaluate_registry_gate,
+    is_state_feature,
     load_registry_and_unsupported_predicate,
+    merge_state_snapshot,
+    split_state_features,
     validate_context_features,
     validate_context_schema,
 )
@@ -60,12 +66,22 @@ __all__ = [
     "ExecutionResult",
     "AuditRecord",
     "CaseRecord",
+    "build_receipt",
+    "verify_receipt",
+    "canonical_json",
+    "canonical_sha256",
+    "quantize_q6",
     "load_registry",
     "compute_registry_digest",
     "validate_registry",
+    "STATE_FEATURE_PREFIX",
     "build_registry_unsupported_predicate",
     "evaluate_registry_context",
+    "evaluate_registry_gate",
+    "is_state_feature",
     "load_registry_and_unsupported_predicate",
+    "merge_state_snapshot",
+    "split_state_features",
     "validate_context_features",
     "validate_context_schema",
     "EvidenceFusionHybridSelector",
