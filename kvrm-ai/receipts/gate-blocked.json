@@ -56,10 +56,10 @@
     "status": "passed"
   },
   "produced_by": "kvrm-ai/0.1.0",
-  "receipt_id": "kvrx-3752c8431bbbb8116a2f336b132167bcf4f7793b847859a9703ed26640ea1fc6",
+  "receipt_id": "kvrx-8a7d4ec59a7fc8137d879ad41bfef3f57f5614cc217fae6068bc8c072c3ffa82",
   "receipt_version": "0.1",
   "registry": {
-    "digest": "591a5bf0612deda74788948b508664ff0e4c57cf5fc0d840ad738189fa14aa4d",
+    "digest": "ded50edb5020ccbcd97564773be11b115a43d181fa18464e23c514750cf97de3",
     "registry_name": "refund-router",
     "version": "1.0.0"
   },
