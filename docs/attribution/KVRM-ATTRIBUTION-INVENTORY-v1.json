@@ -1,0 +1,1006 @@
+{
+  "schema_version": "kvrm-attribution-inventory-v1",
+  "inventory_version": "1.0.0",
+  "status": "self_declared_review_draft",
+  "declared_by": {
+    "name": "Robert Price",
+    "github": "robertcprice"
+  },
+  "declared_at": "2026-12-18",
+  "ai_assisted_compilation": true,
+  "supersedes": null,
+  "scope": {
+    "repository": "https://github.com/robertcprice/KVRM",
+    "pinned_commit": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+    "excludes": "gitignored local experimental directories outside tracked public main",
+    "crosswalk_commit": "88aa8e634f9c046320ed5b16ee0752c65334ba47"
+  },
+  "artifacts": {
+    "v0_1_0_release_tag_commit": "ae6888ed67ad0b0237583b9261b951999a3932a8",
+    "v0_1_0_release_pdf": {
+      "url": "https://github.com/robertcprice/KVRM/releases/download/v0.1.0/KVRM-paper-v0.1.0.pdf",
+      "bytes": 315314,
+      "sha256": "5a48b7dcfe73f666fb7773f90c3c7b9e1a423634ee4112b772ca85ba4e8e390c",
+      "scope_note": "Historical 9-domain / 610-case snapshot; immutable."
+    },
+    "manuscript_draft_12_domains": {
+      "path": "docs/papers/KVRM_FLAGSHIP_PAPER_DRAFT.md",
+      "sha256": "5d4b8c589356b6dd0d8ce597777d54fefb99e18ae0000168e2ab7ffd8b85acc5"
+    },
+    "manuscript_pdf_12_domains": {
+      "path": "docs/papers/latex/paper.pdf",
+      "bytes": 317567,
+      "sha256": "18163fab271787f6b87b97d5ab64aa4581b3bbd583c347f5a10fc8f72e308fa4"
+    },
+    "decision_receipt_spec": {
+      "path": "docs/specs/DECISION_RECEIPT_SPEC.md",
+      "sha256": "f06f7f32abd7a892e74f8104b603313719e84546a6359939fd30baf61995c523"
+    },
+    "receipt_vectors": {
+      "supported.json": "2d6e5b9bb462b3ee168cd6423945c9468d0e1d657bd3a2082a5fc1bfacfa55af",
+      "blocked.json": "7495adf5f8d78adc103842f5cdac42becac88d86a5ef424b35fe01ed078ee4db",
+      "gate-allowed.json": "05f429d71754eb09edb1477382b7fe8c4047979396e4263145c17440f96e7388",
+      "gate-blocked.json": "2be096bd48fd08736ce74dae16af480a70846740b7caabc86eb4162ae44552d7"
+    },
+    "requirements_lock": {
+      "path": "requirements-lock.txt",
+      "sha256": "5723135f17fcf7ef9e5a0a4108df224e9c1d0aa6ba66c63f6bc9b2fb93f75a1c"
+    },
+    "bibliography": {
+      "path": "docs/papers/kvrm_refs.bib",
+      "sha256": "68ff5c3116b59744ae9ef12934f7fae9a137b6db76097c58a4cd93386871bd12"
+    },
+    "license": {
+      "path": "LICENSE",
+      "sha256": "711e2f0c937cb6d2fe0a18a680e37ebc39653bec3e667d75e9f58c2b0cdd6e8f"
+    }
+  },
+  "establishes": "What the KVRM maintainer declares the repository builds on at 5765ec5342fbbf9378c18cbb2f00e669afbbe5e6, recorded public git/PR credits, pinned artifact digests, and explicit gaps that cannot be established.",
+  "does_not_establish": "Completeness, independent third-party verification, priority, line-level human-vs-AI authorship, downstream licensing compliance, or NOSAI Federation endorsement.",
+  "record_count": 33,
+  "records": [
+    {
+      "claim_id": "KVRM-CON-001",
+      "category": "contributor",
+      "entity_type": "individual",
+      "contributor": {
+        "name": "Robert Price",
+        "github": "robertcprice"
+      },
+      "roles": [
+        "original_design",
+        "implementation",
+        "source_author"
+      ],
+      "claim_text": "Robert Price (@robertcprice) authored 23 commits on robertcprice/KVRM through 5765ec5342fbbf9378c18cbb2f00e669afbbe5e6, including kvrm-core, kvrm-ai, DECISION_RECEIPT_SPEC.md, and KVRM_FLAGSHIP_PAPER_DRAFT.md.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/commits/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "revision": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "revision_status": "pinned_commit"
+      },
+      "evidence_time": "recorded_in_git",
+      "establishes": "Primary git commit authorship and repository maintenance in public history through 5765ec5342fbbf9378c18cbb2f00e669afbbe5e6.",
+      "does_not_establish": "Line-level separation between human-authored and AI-assisted edits (see KVRM-GAP-001).",
+      "claim_version": 1,
+      "claim_sha256": "319c84aef71b8c4df41472c52fa88aa9bc7f5fb6ca448024965fa8820d64810b",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-CON-002",
+      "category": "contributor",
+      "entity_type": "individual",
+      "contributor": {
+        "name": "Muntaser Syed",
+        "github": "jemsbhai"
+      },
+      "roles": [
+        "implementation",
+        "validation",
+        "formalization"
+      ],
+      "claim_text": "Muntaser Syed (@jemsbhai) contributed Z3 SMT registry verification (kvrm-core/src/kvrm_core/verify.py), kvrm verify CLI wiring, optional [verify] extra, and 13-case test suite in PR #1 (05262b44c0c82f360143e3fb073140a9db6de3ec, merged 85fe4dc8a4f5a7010dd19f98bd8a934554fb8663).",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/pull/1",
+        "revision": "05262b44c0c82f360143e3fb073140a9db6de3ec",
+        "merge_commit": "85fe4dc8a4f5a7010dd19f98bd8a934554fb8663",
+        "revision_status": "pinned_commit",
+        "file_sha256": {
+          "kvrm-core/src/kvrm_core/verify.py": "980707765b47168010e853fb9815a5bebae4da2ab36d00da74f73bd70095e60c"
+        }
+      },
+      "evidence_time": "recorded_in_git",
+      "establishes": "Authorship of kvrm-core/src/kvrm_core/verify.py, CLI wiring, and tests/kvrm_core/test_verify.py in PR #1.",
+      "does_not_establish": "Authorship of the June 11 solo working manuscript KVRM_FLAGSHIP_PAPER_DRAFT.md.",
+      "claim_version": 1,
+      "claim_sha256": "8f5c1ddeda5240133533fa7eebf9bd437f15ffa6164f3c9b10460c5d8f83f90a",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-REV-001",
+      "category": "external_review",
+      "entity_type": "individual",
+      "contributor": {
+        "name": "Tymofii Pidlisnyi",
+        "github": "aeoess"
+      },
+      "roles": [
+        "validation",
+        "bug_reporting"
+      ],
+      "claim_text": "Tymofii Pidlisnyi (@aeoess) reviewed crosswalk/kvrm.yaml in NOSAI-Federation/agent-governance-vocabulary PR #210 (merged 88aa8e634f9c046320ed5b16ee0752c65334ba47), ran kvrm-ai verify against kvrm-ai/receipts/*.json, identified the stale registry digest fixed in 5765ec5342fbbf9378c18cbb2f00e669afbbe5e6, and flagged the gate_mcp_call citation and attested-vs-recorded wording.",
+      "source": {
+        "url": "https://github.com/NOSAI-Federation/agent-governance-vocabulary/pull/210",
+        "revision": "88aa8e634f9c046320ed5b16ee0752c65334ba47",
+        "revision_status": "pinned_commit"
+      },
+      "evidence_time": "recorded_in_platform",
+      "establishes": "Public crosswalk review and verification of four receipt vectors against tests/fixtures/refund-router.",
+      "does_not_establish": "Full security audit of KVRM, completeness of this inventory, or NOSAI Federation endorsement.",
+      "claim_version": 1,
+      "claim_sha256": "1d8fd8ab154a14ed20a2cd59b4814e24060578b8447ed54fbcddd6edc2499be8",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-LIB-001",
+      "category": "library_dependency",
+      "entity_type": "project",
+      "roles": [
+        "source_author"
+      ],
+      "claim_text": "KVRM uses pydantic (pinned 2.13.4 in requirements-lock.txt; >=2.0 in kvrm-core and kvrm-ai; MIT license) for typed schema validation of RegistrySpec, ActionSpec, and AuditRecord.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/requirements-lock.txt",
+        "revision": "pydantic==2.13.4",
+        "revision_status": "pinned_package_version",
+        "file_sha256": {
+          "requirements-lock.txt": "5723135f17fcf7ef9e5a0a4108df224e9c1d0aa6ba66c63f6bc9b2fb93f75a1c"
+        }
+      },
+      "evidence_time": "recorded_in_lockfile",
+      "establishes": "Declared runtime dependency on pydantic.",
+      "does_not_establish": "Any endorsement by Pydantic maintainers.",
+      "claim_version": 1,
+      "claim_sha256": "171acff0323a2ba64037273391e6bdbf6bf9953ea02a1a8d69ac698be297c222",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-LIB-002",
+      "category": "library_dependency",
+      "entity_type": "project",
+      "roles": [
+        "source_author"
+      ],
+      "claim_text": "KVRM uses scikit-learn (1.9.0) and joblib (1.5.3) (BSD-3-Clause) strictly for its optional compact learned selector and model serialization; KVRM's fail-closed support gate and receipt verifier do not depend on scikit-learn.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/requirements-lock.txt",
+        "revision": "scikit-learn==1.9.0;joblib==1.5.3",
+        "revision_status": "pinned_package_version"
+      },
+      "evidence_time": "recorded_in_lockfile",
+      "establishes": "Declared dependency for the optional learned selector component.",
+      "does_not_establish": "Conceptual derivation of KVRM's support-gate architecture from scikit-learn.",
+      "claim_version": 1,
+      "claim_sha256": "4656a08bce4dc3495aa88ed2e9db2b68cc42b54bd9fd8f8c7e2f4bb4002814eb",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-LIB-003",
+      "category": "library_dependency",
+      "entity_type": "project",
+      "roles": [
+        "source_author"
+      ],
+      "claim_text": "KVRM uses numpy (2.4.6) and scipy (1.17.1) (BSD-3-Clause) for numeric array operations and statistical benchmark calculations.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/requirements-lock.txt",
+        "revision": "numpy==2.4.6;scipy==1.17.1",
+        "revision_status": "pinned_package_version"
+      },
+      "evidence_time": "recorded_in_lockfile",
+      "establishes": "Declared numeric library dependencies.",
+      "does_not_establish": "Conceptual lineage beyond standard scientific Python libraries.",
+      "claim_version": 1,
+      "claim_sha256": "aa485bc1c59115803ec43cc17aa4253d87706ccacf381e617dc48437e746ee0d",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-LIB-004",
+      "category": "library_dependency",
+      "entity_type": "project",
+      "roles": [
+        "source_author"
+      ],
+      "claim_text": "KVRM optionally uses z3-solver (>=4.12, MIT, kvrm-core[verify] extra) to back SMT registry verification in kvrm-core/src/kvrm_core/verify.py.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/kvrm-core/pyproject.toml",
+        "revision": "z3-solver>=4.12",
+        "revision_status": "pinned_version_constraint"
+      },
+      "evidence_time": "recorded_in_git",
+      "establishes": "Declared optional SMT solver dependency.",
+      "does_not_establish": "Bundling or redistribution of Z3 source code inside KVRM.",
+      "claim_version": 1,
+      "claim_sha256": "299cc2bebc1ffda17b385e62936944477610a2fd41548cd9bd962325794054bb",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-LIB-005",
+      "category": "library_dependency",
+      "entity_type": "project",
+      "roles": [
+        "source_author"
+      ],
+      "claim_text": "kvrm-bench uses shap (0.52.0, MIT) for compact selector interpretability analysis.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/requirements-lock.txt",
+        "revision": "shap==0.52.0",
+        "revision_status": "pinned_package_version"
+      },
+      "evidence_time": "recorded_in_lockfile",
+      "establishes": "Declared benchmark interpretability dependency.",
+      "does_not_establish": "Use of SHAP in KVRM's runtime gating or receipt verification path.",
+      "claim_version": 1,
+      "claim_sha256": "0789464ffff8dcc151a78376bfda9428026b1ddc217e6cd0bb6c347cce5da45a",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-LIB-006",
+      "category": "library_dependency",
+      "entity_type": "project",
+      "roles": [
+        "source_author"
+      ],
+      "claim_text": "KVRM service, CLI, and gateway extras use fastapi (0.136.3), uvicorn (0.49.0), click (8.4.1), httpx (0.28.1), and optional mcp (MIT / BSD-3-Clause).",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/requirements-lock.txt",
+        "revision": "fastapi==0.136.3;uvicorn==0.49.0;click==8.4.1;httpx==0.28.1;mcp(unpinned_extra)",
+        "revision_status": "partially_pinned_package_versions"
+      },
+      "evidence_time": "recorded_in_lockfile",
+      "establishes": "Declared transport/CLI/gateway dependencies.",
+      "does_not_establish": "Exact pinned version of optional mcp package when installed independently.",
+      "claim_version": 1,
+      "claim_sha256": "6573dc9924120d64d075d6febd85b6f17cb060cfd006b12cfc5de5446c4c6cf4",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-LIB-007",
+      "category": "library_dependency",
+      "entity_type": "project",
+      "roles": [
+        "source_author"
+      ],
+      "claim_text": "KVRM uses pytest (9.0.3, MIT) as its automated test runner.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/requirements-lock.txt",
+        "revision": "pytest==9.0.3",
+        "revision_status": "pinned_package_version"
+      },
+      "evidence_time": "recorded_in_lockfile",
+      "establishes": "Declared test-runner dependency.",
+      "does_not_establish": "External test execution by third parties.",
+      "claim_version": 1,
+      "claim_sha256": "b9899378c8f29986e9aa900814cbfe7b57e5e3bcf975d674e491883c0e6c7186",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-EXT-001",
+      "category": "external_evaluated_baseline",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "claim_text": "KVRM_FLAGSHIP_PAPER_DRAFT.md evaluates Ollama-served gemma4:e2b and qwen3.5:0.8b strictly as external structured-output selector baselines on the 8-domain subset (586 cases); weights are not redistributed.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/docs/papers/KVRM_FLAGSHIP_PAPER_DRAFT.md",
+        "revision": null,
+        "revision_status": "unpinned_runtime_tag",
+        "basis": "Ollama model tags (gemma4:e2b, qwen3.5:0.8b) recorded without GGUF/OCI SHA-256 digests at run time."
+      },
+      "evidence_time": "unrecorded_at_authoring",
+      "establishes": "External models were benchmarked as comparison baselines under those Ollama tags.",
+      "does_not_establish": "Bit-exact weight digest of the local Ollama pulls evaluated in June 2026.",
+      "claim_version": 1,
+      "claim_sha256": "1284db8c6a2ce74c876e8e2bdbde3259197aca7063bfeb9b0d63ff71c92d016d",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-STD-001",
+      "category": "referenced_standard",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "claim_text": "DECISION_RECEIPT_SPEC.md section 5 references RFC 8785 (JCS) as the cross-language float-serialization target for recorded inputs; current Python implementations use json.dumps(sort_keys=True, ensure_ascii=True, separators=(',', ':')), marked implementation-defined in crosswalk/kvrm.yaml.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/docs/specs/DECISION_RECEIPT_SPEC.md",
+        "revision": "RFC 8785 (June 2020)",
+        "revision_status": "pinned_standard"
+      },
+      "evidence_time": "recorded_in_git",
+      "establishes": "Reference to RFC 8785 and explicit non-claim of full RFC 8785 conformance in Python v0.1.",
+      "does_not_establish": "Full RFC 8785 conformance across arbitrary IEEE-754 doubles.",
+      "claim_version": 1,
+      "claim_sha256": "52c3567fbac74ea52d35e50f4de7ac293279887e31a7b5df92a4ffb056afa8ae",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-STD-002",
+      "category": "referenced_standard",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "claim_text": "KVRM uses SHA-256 (FIPS 180-4 via Python hashlib.sha256) for content-addressed receipt_id (kvrx-<sha256>), registry.digest, runtime_config.config_digest, and execution.output_hash.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/kvrm-ai/src/kvrm_ai/receipt.py",
+        "revision": "FIPS 180-4",
+        "revision_status": "pinned_standard"
+      },
+      "evidence_time": "recorded_in_git",
+      "establishes": "Use of SHA-256 for internal integrity and content addressing.",
+      "does_not_establish": "Cryptographic issuer authenticity or non-repudiation (signatures: [] in v0.1).",
+      "claim_version": 1,
+      "claim_sha256": "d3022ebe46b69017d720e72b5b4c2542cea0bdd09632d068e3470dc308e9405f",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-STD-003",
+      "category": "referenced_standard",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "claim_text": "KVRM DecisionReceipt v0.1 uses ISO 8601 / RFC 3339 UTC timestamps for decision.requested_at and state_snapshot.fetched_at without external timestamp anchoring (anchors: [] reserved).",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/docs/specs/DECISION_RECEIPT_SPEC.md",
+        "revision": "RFC 3339 / ISO 8601",
+        "revision_status": "pinned_standard"
+      },
+      "evidence_time": "recorded_in_git",
+      "establishes": "Self-reported UTC timestamp format in receipts.",
+      "does_not_establish": "Independently verified creation time or blockchain/TSA anchoring.",
+      "claim_version": 1,
+      "claim_sha256": "a1366b840608da97029c5386746c7caeb4ed045bd764b7d553cb9bf15c4ad4d9",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-STD-004",
+      "category": "referenced_standard",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "claim_text": "KVRM is mapped onto NOSAI-Federation/agent-governance-vocabulary v0.2.0 via crosswalk/kvrm.yaml (PR #210, merged 88aa8e634f9c046320ed5b16ee0752c65334ba47), recording partial, structural, false_analog, and no_mapping distinctions.",
+      "source": {
+        "url": "https://github.com/NOSAI-Federation/agent-governance-vocabulary/blob/88aa8e634f9c046320ed5b16ee0752c65334ba47/crosswalk/kvrm.yaml",
+        "revision": "88aa8e634f9c046320ed5b16ee0752c65334ba47",
+        "revision_status": "pinned_commit"
+      },
+      "evidence_time": "recorded_in_platform",
+      "establishes": "Published vocabulary mapping between KVRM and NOSAI vocabulary v0.2.0.",
+      "does_not_establish": "Federation certification, endorsement, or full governance coverage.",
+      "claim_version": 1,
+      "claim_sha256": "6600375dafcd434823db853a483b54dd4d837a7cd9cc50854ce3986e11b5dae4",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-STD-005",
+      "category": "referenced_standard",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "claim_text": "KVRM uses Citation File Format (CFF) 1.2.0 in CITATION.cff.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/CITATION.cff",
+        "revision": "CFF 1.2.0",
+        "revision_status": "pinned_standard"
+      },
+      "evidence_time": "recorded_in_git",
+      "establishes": "Use of CFF 1.2.0 metadata schema.",
+      "does_not_establish": "External peer review or publication indexing.",
+      "claim_version": 1,
+      "claim_sha256": "f8a4757334ba813e4c031db56f3dffd996b04ba382427f7369bd4c6c4ed6f009",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-PA-001",
+      "category": "academic_prior_art",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "bibtex_key": "meyer1992designbycontract",
+      "claim_text": "KVRM_FLAGSHIP_PAPER_DRAFT.md cites Meyer (1992), Applying 'Design by Contract', IEEE Computer 25(10):40-51. (Conceptual lineage for explicit precondition/support contracts at execution boundaries.)",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/docs/papers/kvrm_refs.bib",
+        "revision": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "bibtex_key": "meyer1992designbycontract",
+        "revision_status": "pinned_bibliography_entry"
+      },
+      "evidence_time": "recorded_in_bibliography",
+      "establishes": "Documented citation in docs/papers/kvrm_refs.bib and Related Work.",
+      "does_not_establish": "Code reuse from the cited work or completeness of prior-art coverage.",
+      "claim_version": 1,
+      "claim_sha256": "1e4e9fbb483a11017d87088ffb8b0925c5f2d57be09ea668033328d6175e6c81",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-PA-002",
+      "category": "academic_prior_art",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "bibtex_key": "bartocci2018specification",
+      "claim_text": "KVRM_FLAGSHIP_PAPER_DRAFT.md cites Bartocci et al. (2018), Specification-Based Monitoring of Cyber-Physical Systems, Lectures on Runtime Verification, pp. 135-175. (Conceptual lineage for runtime specification-based monitoring.)",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/docs/papers/kvrm_refs.bib",
+        "revision": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "bibtex_key": "bartocci2018specification",
+        "revision_status": "pinned_bibliography_entry"
+      },
+      "evidence_time": "recorded_in_bibliography",
+      "establishes": "Documented citation in docs/papers/kvrm_refs.bib and Related Work.",
+      "does_not_establish": "Code reuse from the cited work or completeness of prior-art coverage.",
+      "claim_version": 1,
+      "claim_sha256": "d3b013b0e248abaa45bc05d5f496ac4c0526e7b61a7f944df48fac52e59264b0",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-PA-003",
+      "category": "academic_prior_art",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "bibtex_key": "hendrycks2017baseline",
+      "claim_text": "KVRM_FLAGSHIP_PAPER_DRAFT.md cites Hendrycks & Gimpel (2017), A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks, ICLR 2017. (Contrasted prior art for statistical OOD detection.)",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/docs/papers/kvrm_refs.bib",
+        "revision": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "bibtex_key": "hendrycks2017baseline",
+        "revision_status": "pinned_bibliography_entry"
+      },
+      "evidence_time": "recorded_in_bibliography",
+      "establishes": "Documented citation in docs/papers/kvrm_refs.bib and Related Work.",
+      "does_not_establish": "Code reuse from the cited work or completeness of prior-art coverage.",
+      "claim_version": 1,
+      "claim_sha256": "cfd0709b482b155a4b6e9d11eece13ab65259dbff88857a9b13c5cec000c9958",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-PA-004",
+      "category": "academic_prior_art",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "bibtex_key": "liang2018odin",
+      "claim_text": "KVRM_FLAGSHIP_PAPER_DRAFT.md cites Liang, Li & Srikant (2018), Enhancing The Reliability of Out-of-distribution Image Detection in Neural Networks, ICLR 2018. (Contrasted prior art for OOD detection.)",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/docs/papers/kvrm_refs.bib",
+        "revision": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "bibtex_key": "liang2018odin",
+        "revision_status": "pinned_bibliography_entry"
+      },
+      "evidence_time": "recorded_in_bibliography",
+      "establishes": "Documented citation in docs/papers/kvrm_refs.bib and Related Work.",
+      "does_not_establish": "Code reuse from the cited work or completeness of prior-art coverage.",
+      "claim_version": 1,
+      "claim_sha256": "02a21fd41cbccb4d7044dacca1fd2c3f700443c1c99286b4c31e27932ec6041d",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-PA-005",
+      "category": "academic_prior_art",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "bibtex_key": "ren2019likelihood",
+      "claim_text": "KVRM_FLAGSHIP_PAPER_DRAFT.md cites Ren et al. (2019), Likelihood Ratios for Out-of-Distribution Detection, NeurIPS 2019. (Contrasted prior art for likelihood-ratio OOD detection.)",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/docs/papers/kvrm_refs.bib",
+        "revision": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "bibtex_key": "ren2019likelihood",
+        "revision_status": "pinned_bibliography_entry"
+      },
+      "evidence_time": "recorded_in_bibliography",
+      "establishes": "Documented citation in docs/papers/kvrm_refs.bib and Related Work.",
+      "does_not_establish": "Code reuse from the cited work or completeness of prior-art coverage.",
+      "claim_version": 1,
+      "claim_sha256": "263cd1013738bc20ec8aa5ece620c15cbfd8b922494c2504de1f876a40d2ae50",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-PA-006",
+      "category": "academic_prior_art",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "bibtex_key": "lewis2020rag",
+      "claim_text": "KVRM_FLAGSHIP_PAPER_DRAFT.md cites Lewis et al. (2020), Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS 2020. (Contrasted prior art for retrieval as evidence rather than open-ended generation.)",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/docs/papers/kvrm_refs.bib",
+        "revision": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "bibtex_key": "lewis2020rag",
+        "revision_status": "pinned_bibliography_entry"
+      },
+      "evidence_time": "recorded_in_bibliography",
+      "establishes": "Documented citation in docs/papers/kvrm_refs.bib and Related Work.",
+      "does_not_establish": "Code reuse from the cited work or completeness of prior-art coverage.",
+      "claim_version": 1,
+      "claim_sha256": "991957e251a57dcc7b52247f2f7f150893d77a15bb54007aa8c970265c2c40a5",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-PA-007",
+      "category": "academic_prior_art",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "bibtex_key": "scholak2021picard",
+      "claim_text": "KVRM_FLAGSHIP_PAPER_DRAFT.md cites Scholak, Schucher & Bahdanau (2021), PICARD: Parsing Incrementally for Constrained Auto-Regressive Decoding from Language Models, EMNLP 2021. (Contrasted prior art for syntactic constrained decoding vs. executable action contracts.)",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/docs/papers/kvrm_refs.bib",
+        "revision": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "bibtex_key": "scholak2021picard",
+        "revision_status": "pinned_bibliography_entry"
+      },
+      "evidence_time": "recorded_in_bibliography",
+      "establishes": "Documented citation in docs/papers/kvrm_refs.bib and Related Work.",
+      "does_not_establish": "Code reuse from the cited work or completeness of prior-art coverage.",
+      "claim_version": 1,
+      "claim_sha256": "a2abf89a82653169d9611eb6bafa53cfdb430ac487b6950ab4e770822ae517f0",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-PA-008",
+      "category": "academic_prior_art",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "bibtex_key": "rebedea2023nemoguardrails",
+      "claim_text": "KVRM_FLAGSHIP_PAPER_DRAFT.md cites Rebedea et al. (2023), NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails, arXiv:2310.10501. (Contrasted prior art for programmable conversational guardrails.)",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/docs/papers/kvrm_refs.bib",
+        "revision": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "bibtex_key": "rebedea2023nemoguardrails",
+        "revision_status": "pinned_bibliography_entry"
+      },
+      "evidence_time": "recorded_in_bibliography",
+      "establishes": "Documented citation in docs/papers/kvrm_refs.bib and Related Work.",
+      "does_not_establish": "Code reuse from the cited work or completeness of prior-art coverage.",
+      "claim_version": 1,
+      "claim_sha256": "2fb9f845b61c43222bdebb6e24b82a3a0356d45b9849a6e54dfe7594f2127db6",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-PA-009",
+      "category": "academic_prior_art",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "bibtex_key": "schick2023toolformer",
+      "claim_text": "KVRM_FLAGSHIP_PAPER_DRAFT.md cites Schick et al. (2023), Toolformer: Language Models Can Teach Themselves to Use Tools, NeurIPS 2023 (arXiv:2302.04761). (Contrasted prior art for open-ended LLM tool use.)",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/docs/papers/kvrm_refs.bib",
+        "revision": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "bibtex_key": "schick2023toolformer",
+        "revision_status": "pinned_bibliography_entry"
+      },
+      "evidence_time": "recorded_in_bibliography",
+      "establishes": "Documented citation in docs/papers/kvrm_refs.bib and Related Work.",
+      "does_not_establish": "Code reuse from the cited work or completeness of prior-art coverage.",
+      "claim_version": 1,
+      "claim_sha256": "ded29772d8bf932169b35f692fe95fa8f3183adf1079d6dd8cdf6fa1ec66453a",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-PA-010",
+      "category": "academic_prior_art",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "bibtex_key": "yao2023react",
+      "claim_text": "KVRM_FLAGSHIP_PAPER_DRAFT.md cites Yao et al. (2023), ReAct: Synergizing Reasoning and Acting in Language Models, ICLR 2023 (arXiv:2210.03629). (Contrasted prior art for reasoning-and-acting agent loops.)",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/docs/papers/kvrm_refs.bib",
+        "revision": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "bibtex_key": "yao2023react",
+        "revision_status": "pinned_bibliography_entry"
+      },
+      "evidence_time": "recorded_in_bibliography",
+      "establishes": "Documented citation in docs/papers/kvrm_refs.bib and Related Work.",
+      "does_not_establish": "Code reuse from the cited work or completeness of prior-art coverage.",
+      "claim_version": 1,
+      "claim_sha256": "87687616e67d5b3276a8ce648c38e109f8e3f2d08eab395a842fc797d2ee395a",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-PA-011",
+      "category": "academic_prior_art",
+      "entity_type": "project",
+      "roles": [
+        "prior_art"
+      ],
+      "bibtex_key": "gao2024ragsurvey",
+      "claim_text": "KVRM_FLAGSHIP_PAPER_DRAFT.md cites Gao et al. (2024), Retrieval-Augmented Generation for Large Language Models: A Survey, arXiv:2312.10997. (Survey reference cited in Related Work.)",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/docs/papers/kvrm_refs.bib",
+        "revision": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "bibtex_key": "gao2024ragsurvey",
+        "revision_status": "pinned_bibliography_entry"
+      },
+      "evidence_time": "recorded_in_bibliography",
+      "establishes": "Documented citation in docs/papers/kvrm_refs.bib and Related Work.",
+      "does_not_establish": "Code reuse from the cited work or completeness of prior-art coverage.",
+      "claim_version": 1,
+      "claim_sha256": "6dcff66d312bf62c9b7ca3613da3932e8618551472bd3fa36ce01ba361107427",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-COR-001",
+      "category": "self_correction",
+      "entity_type": "individual",
+      "roles": [
+        "bug_reporting"
+      ],
+      "claim_text": "Self-audit on 2026-12-18 identified that immutable GitHub release v0.1.0 (ae6888ed67ad0b0237583b9261b951999a3932a8, KVRM-paper-v0.1.0.pdf) and CITATION.cff at ae6888ed described the 9-domain / 610-case snapshot while main (7f56fa36268c9278279ee839c90cd0297e07a5b9 through 5765ec5342fbbf9378c18cbb2f00e669afbbe5e6) moved to 12 domains / 682 cases; v0.1.0 remains untouched and CITATION.cff is updated for 0.1.1.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/releases/tag/v0.1.0",
+        "revision": "ae6888ed67ad0b0237583b9261b951999a3932a8",
+        "superseded_by_commit": "7f56fa36268c9278279ee839c90cd0297e07a5b9",
+        "revision_status": "pinned_commit"
+      },
+      "evidence_time": "established_later",
+      "establishes": "Exact scope boundary between v0.1.0 (9 domains / 610 cases) and main at 5765ec53 (12 domains / 682 cases).",
+      "does_not_establish": "Independent replication of the 12-domain benchmark results.",
+      "claim_version": 1,
+      "claim_sha256": "296ee7c56f444f53792ddcd40aeea1efb8600fd902575fab26cbacad5bc0fe0f",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-COR-002",
+      "category": "external_correction",
+      "entity_type": "individual",
+      "roles": [
+        "bug_reporting",
+        "validation"
+      ],
+      "claim_text": "Receipts in kvrm-ai/receipts/*.json at a4b5017a4446e7d046462a8aa92881d7a5c19254 failed verification due to stale registry digest 591a5bf0... (reported by @aeoess in PR #210) and were regenerated from tests/fixtures/refund-router in 5765ec5342fbbf9378c18cbb2f00e669afbbe5e6.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/commit/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "revision": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "prior_commit": "a4b5017a4446e7d046462a8aa92881d7a5c19254",
+        "revision_status": "pinned_commit"
+      },
+      "evidence_time": "recorded_in_git",
+      "establishes": "Recorded defect discovery by @aeoess and commit-pinned regeneration of all four conformance receipts.",
+      "does_not_establish": "Exhaustive verification of all non-committed runtime paths.",
+      "claim_version": 1,
+      "claim_sha256": "4464d1285f5c8ba2dadd966f3b93cf68d7eba2bd8d8d87b6c1d90f9a028305d9",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-COR-003",
+      "category": "self_correction",
+      "entity_type": "individual",
+      "roles": [
+        "bug_reporting"
+      ],
+      "claim_text": "kvrm-core/src/kvrm_core/receipt.py verify_receipt returns VERIFY_PARTIAL when integrity, registry digest, and gate replay pass without selector replay, whereas kvrm-ai/src/kvrm_ai/receipt.py verify_receipt returns PASS when registry is supplied and runtime is None (and VERIFY_PARTIAL when registry is None).",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/kvrm-core/src/kvrm_core/receipt.py",
+        "revision": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "revision_status": "pinned_commit",
+        "file_sha256": {
+          "kvrm-core/src/kvrm_core/receipt.py": "cdd82750a9b53a2f84857ed9e3bed75f093b429e5a38da519bc4806a0bf12c2e",
+          "kvrm-ai/src/kvrm_ai/receipt.py": "46fe687605ac79c70b196a5b37983051c3c0254e030994f8bd75c8c50162d951"
+        }
+      },
+      "evidence_time": "established_later",
+      "establishes": "Exact behavioral divergence between the two in-repo verify_receipt implementations at 5765ec5342fbbf9378c18cbb2f00e669afbbe5e6.",
+      "does_not_establish": "Equivalence of kvrm-core and kvrm-ai verifier verdicts when runtime is omitted.",
+      "claim_version": 1,
+      "claim_sha256": "79ea3af8de5081581a7e47cd4cfa93e3055bd5112241a757de392d898ad73e40",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-GAP-001",
+      "category": "cannot_establish",
+      "entity_type": "ai-session",
+      "roles": [
+        "implementation"
+      ],
+      "claim_text": "KVRM code, tests, documentation, and this inventory involved AI coding assistants (Claude Code, Codex, Antigravity) under Robert Price's direction; per-line boundaries between human and AI-assisted edits were not logged at authoring time and cannot be recovered retroactively.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/tree/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "revision": null,
+        "revision_status": "unrecorded_at_authoring",
+        "basis": "No per-session transcript or line-level AI-contribution log was recorded during authoring."
+      },
+      "evidence_time": "unrecorded_at_authoring",
+      "establishes": "Disclosure of AI-assisted development and non-recoverability of line-level attribution.",
+      "does_not_establish": "Which specific functions or sentences were written by human versus AI session, or which upstream texts an AI assistant had seen during pretraining.",
+      "claim_version": 1,
+      "claim_sha256": "13bf9069f19fde93a97e7a80cfd8c569fc640ca19bce25d4db8754de4f7c878c",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-GAP-002",
+      "category": "cannot_establish",
+      "entity_type": "unknown",
+      "roles": [],
+      "claim_text": "Public git history begins at baseline commit 86cb12dbe113fb9497fc02ff3b1b0ac1e162ac3f (2026-06-11) imported from earlier local prototypes; granular commit chronology prior to 2026-06-11 is not verifiable from public git history.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/commit/86cb12dbe113fb9497fc02ff3b1b0ac1e162ac3f",
+        "revision": "86cb12dbe113fb9497fc02ff3b1b0ac1e162ac3f",
+        "revision_status": "pre_public_history_unavailable",
+        "basis": "Earlier local prototype history was not pushed to the public flagship repository."
+      },
+      "evidence_time": "recorded_in_git",
+      "establishes": "Earliest publicly verifiable repository commit date is 2026-06-11.",
+      "does_not_establish": "Earlier authoring dates or priority prior to 2026-06-11.",
+      "claim_version": 1,
+      "claim_sha256": "2ceded7118f52ceb0e190e5e076478a9c4bb80839a388865c218740595d29a1e",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    },
+    {
+      "claim_id": "KVRM-GAP-003",
+      "category": "cannot_establish",
+      "entity_type": "unknown",
+      "roles": [],
+      "claim_text": "KVRM DecisionReceipt v0.1 is unsigned (signatures: [] and anchors: [] reserved) and proves only internal consistency and deterministic replay against a supplied registry; it does not establish cryptographic issuer authenticity, world-state truthfulness, authorship, or upstream reuse lineage.",
+      "source": {
+        "url": "https://github.com/robertcprice/KVRM/blob/5765ec5342fbbf9378c18cbb2f00e669afbbe5e6/docs/specs/DECISION_RECEIPT_SPEC.md",
+        "revision": "5765ec5342fbbf9378c18cbb2f00e669afbbe5e6",
+        "revision_status": "pinned_commit"
+      },
+      "evidence_time": "recorded_in_git",
+      "establishes": "Explicit non-goals documented in DECISION_RECEIPT_SPEC.md sections 1 and 8.",
+      "does_not_establish": "Issuer identity, external truth of state_snapshot, or software lineage.",
+      "claim_version": 1,
+      "claim_sha256": "1aad5febe4c4b5d7318b0b3bda49a9209d7c49f5509ac5e17aa00e9321a53e87",
+      "supersedes": [],
+      "producer_declaration": {
+        "declared_by": "robertcprice",
+        "declared_at": "2026-12-18",
+        "ai_assisted": true,
+        "independent_verification": false
+      },
+      "external_reviews": []
+    }
+  ]
+}

@@ -7,16 +7,17 @@ authors:
 type: software
 repository-code: "https://github.com/robertcprice/KVRM"
 license: MIT
-version: 0.1.0
-date-released: 2026-06-11
+version: 0.1.1
+date-released: 2026-12-18
 abstract: >-
   KVRM is a registry-constrained decision architecture for routing among
   finite audited actions in safety-adjacent, infrastructure-adjacent, and
   enterprise domains. Decision-making is restricted to a versioned action
-  registry with deterministic validation and execution boundaries between
-  prediction and effect. Across nine benchmarked domains (610 cases), hybrid
-  KVRM holds a 0.0 false-accept rate and 1.0 unsupported-case rejection rate,
-  with perfect semantic correctness in seven domains.
+  registry with deterministic validation, execution boundaries, and
+  content-addressed replay receipts (DecisionReceipt v0.1). Across twelve
+  canonical internal benchmark domains (682 cases: 482 supported, 200
+  unsupported), hybrid KVRM holds a 0.0 false-accept rate, 1.0
+  unsupported-case rejection rate, and 1.0 semantic correctness rate.
 keywords:
   - decision-routing
   - fail-closed
