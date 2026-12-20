@@ -1,0 +1,62 @@
+{
+  "manifest_version": "1.0.0",
+  "fixture_id": "nosai-kvrm-receiptos-v1",
+  "created_at": "2026-12-19",
+  "producer": {
+    "project": "KVRM",
+    "github": "robertcprice",
+    "repository": "https://github.com/robertcprice/KVRM",
+    "verifier_reference_commit": "e77d987aba6410faab29f9f8b543329f1f7b2642",
+    "verifier_path": "kvrm-ai/src/kvrm_ai/receipt.py"
+  },
+  "receipt_id": "kvrx-f03661a42af5915ac4a0a8543acb0def8408e175557f8e28e6e679ae23c05968",
+  "canonical_digests": {
+    "registry_match_recomputed": "f5d2b041ef6dfb7ff09b560596cb257c723f75c9de059905c38208484b522bce",
+    "registry_drifted_stale_embedded": "f5d2b041ef6dfb7ff09b560596cb257c723f75c9de059905c38208484b522bce",
+    "registry_drifted_recomputed": "0baabe15ed1e6b8bf45876414d0712cfe1d86ec3427626f7a6df3e2e95a27b70"
+  },
+  "establishes": "Exact byte identities and reference kvrm-ai v0.1 verification outcomes for three evidence conditions over identical receipt bytes (full match, runtime withheld, drifted registry).",
+  "does_not_establish": "Cryptographic issuer authenticity (signatures: [] in v0.1), world-state truthfulness, independent ReceiptOS verification, or software authorship/reuse lineage.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7732,
+      "sha256": "433424114ff54b2fe7e0a6935418991f1456dae034efe46044ea8d0e3207a17a"
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 2548,
+      "sha256": "b832f329be76f29934e1a9054b10e2bb232f253f987a682f942f378ad25cae7d"
+    },
+    {
+      "path": "registry_match.json",
+      "bytes": 1857,
+      "sha256": "67aeee5308a9d8abdca17e48e5f337a8d536d7e9f9c00eddcd4e754c7a666aea"
+    },
+    {
+      "path": "registry_drifted.json",
+      "bytes": 1937,
+      "sha256": "faaa802a1a9dec7e6a7bdf49a449f9bf3513b33fb6e726b7ea3959309e475e0c"
+    },
+    {
+      "path": "runtime_config.json",
+      "bytes": 163,
+      "sha256": "1aa7dea3e0fdfca1f30415f1d5f57acea82c5b5d9c9980364e5371bb59b133c7"
+    },
+    {
+      "path": "runtime.py",
+      "bytes": 8850,
+      "sha256": "da9b222b2d1733f43ce682dc5eaeac4baa13296d05a6e542fed31209c10b3dc2"
+    },
+    {
+      "path": "run_kvrm_reference.py",
+      "bytes": 7183,
+      "sha256": "a0031770800ba3f1455367c5f5c3d3058337198d938bc1ff93c0692d41643da4"
+    },
+    {
+      "path": "expected_kvrm_results.json",
+      "bytes": 4594,
+      "sha256": "8ecf0a1406be9d00a90d1383f088b5c71bf6dc950a4d7e5169f523e7df907d96"
+    }
+  ]
+}

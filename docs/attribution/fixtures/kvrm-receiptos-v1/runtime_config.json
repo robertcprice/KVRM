@@ -1,0 +1,8 @@
+{
+  "threshold": 0.6,
+  "fallback_action_id": "request_human_review",
+  "calibrator": {
+    "name": "SyntheticDeterministicSelector",
+    "version": "1.0.0"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "fixture_id": "nosai-kvrm-receiptos-v1",
+  "receipt_id": "kvrx-f03661a42af5915ac4a0a8543acb0def8408e175557f8e28e6e679ae23c05968",
+  "receipt_sha256": "b832f329be76f29934e1a9054b10e2bb232f253f987a682f942f378ad25cae7d",
+  "runs": [
+    {
+      "description": "Matching registry and pinned deterministic runtime both supplied.",
+      "four_column_checks": {
+        "gate_trace": "passed",
+        "receipt_digest": "passed",
+        "registry_binding": "passed",
+        "selector_scores": "passed"
+      },
+      "inputs": {
+        "receipt_file": "receipt.json",
+        "receipt_sha256": "b832f329be76f29934e1a9054b10e2bb232f253f987a682f942f378ad25cae7d",
+        "registry_file": "registry_match.json",
+        "registry_recomputed_digest": "f5d2b041ef6dfb7ff09b560596cb257c723f75c9de059905c38208484b522bce",
+        "runtime_file": "runtime.py",
+        "runtime_supplied": true
+      },
+      "kvrm_ai_report": {
+        "checks": [
+          {
+            "check": "digest",
+            "message": "receipt_id matches canonical content",
+            "passed": true
+          },
+          {
+            "check": "registry",
+            "message": "registry digest matches",
+            "passed": true
+          },
+          {
+            "check": "gate_trace",
+            "message": "support gate re-evaluates identically",
+            "passed": true
+          },
+          {
+            "check": "replay",
+            "message": "pipeline verdict reproduces",
+            "passed": true
+          },
+          {
+            "check": "scores",
+            "message": "candidate scores within q6 tolerance",
+            "passed": true
+          }
+        ],
+        "message": "receipt verified",
+        "status": "PASS"
+      },
+      "run_id": "run_01_matching_registry_and_runtime"
+    },
+    {
+      "description": "Matching registry supplied; runtime withheld (runtime=None). Demonstrates KVRM-COR-003: kvrm-ai reports PASS even though replay and selector score checks never ran.",
+      "four_column_checks": {
+        "gate_trace": "passed",
+        "receipt_digest": "passed",
+        "registry_binding": "passed",
+        "selector_scores": "never_ran"
+      },
+      "inputs": {
+        "receipt_file": "receipt.json",
+        "receipt_sha256": "b832f329be76f29934e1a9054b10e2bb232f253f987a682f942f378ad25cae7d",
+        "registry_file": "registry_match.json",
+        "registry_recomputed_digest": "f5d2b041ef6dfb7ff09b560596cb257c723f75c9de059905c38208484b522bce",
+        "runtime_file": null,
+        "runtime_supplied": false
+      },
+      "kvrm_ai_report": {
+        "checks": [
+          {
+            "check": "digest",
+            "message": "receipt_id matches canonical content",
+            "passed": true
+          },
+          {
+            "check": "registry",
+            "message": "registry digest matches",
+            "passed": true
+          },
+          {
+            "check": "gate_trace",
+            "message": "support gate re-evaluates identically",
+            "passed": true
+          }
+        ],
+        "message": "receipt verified",
+        "status": "PASS"
+      },
+      "run_id": "run_02_runtime_withheld"
+    },
+    {
+      "description": "Runtime restored; drifted registry supplied whose recomputed digest differs from receipt.registry.digest (despite a stale embedded digest field).",
+      "four_column_checks": {
+        "gate_trace": "never_ran",
+        "receipt_digest": "passed",
+        "registry_binding": "failed",
+        "selector_scores": "never_ran"
+      },
+      "inputs": {
+        "receipt_file": "receipt.json",
+        "receipt_sha256": "b832f329be76f29934e1a9054b10e2bb232f253f987a682f942f378ad25cae7d",
+        "registry_file": "registry_drifted.json",
+        "registry_recomputed_digest": "0baabe15ed1e6b8bf45876414d0712cfe1d86ec3427626f7a6df3e2e95a27b70",
+        "runtime_file": "runtime.py",
+        "runtime_supplied": true
+      },
+      "kvrm_ai_report": {
+        "checks": [
+          {
+            "check": "digest",
+            "message": "receipt_id matches canonical content",
+            "passed": true
+          },
+          {
+            "check": "registry",
+            "message": "registry digest mismatch (recorded f5d2b041ef6dfb7ff09b560596cb257c723f75c9de059905c38208484b522bce, loaded 0baabe15ed1e6b8bf45876414d0712cfe1d86ec3427626f7a6df3e2e95a27b70)",
+            "passed": false
+          }
+        ],
+        "message": null,
+        "status": "FAIL_INTEGRITY"
+      },
+      "run_id": "run_03_drifted_registry_with_runtime"
+    }
+  ],
+  "verifier": "kvrm_ai.receipt.verify_receipt"
+}

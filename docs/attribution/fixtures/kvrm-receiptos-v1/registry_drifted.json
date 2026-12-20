@@ -1,0 +1,93 @@
+{
+  "registry_name": "nosai-refund-router",
+  "version": "1.0.0",
+  "required_features": [
+    "customer_id",
+    "amount",
+    "account_verified"
+  ],
+  "context_schema": {
+    "customer_id": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "account_verified": {
+      "type": "boolean"
+    },
+    "st_refundable": {
+      "type": "boolean"
+    },
+    "st_order_state": {
+      "type": "string"
+    }
+  },
+  "actions": [
+    {
+      "action_id": "issue_refund",
+      "name": "Issue Refund",
+      "description": "Issue an automated refund when order state and amount satisfy policy.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "amount"
+        ]
+      },
+      "support_spec": {
+        "all": [
+          {
+            "feature": "st_refundable",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "feature": "amount",
+            "op": "lte",
+            "value": 100
+          },
+          {
+            "feature": "account_verified",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "tags": [
+        "refund"
+      ]
+    },
+    {
+      "action_id": "request_human_review",
+      "name": "Request Human Review",
+      "description": "Escalate the case to a human operator.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "support_spec": {},
+      "tags": [
+        "fallback",
+        "safe",
+        "handoff"
+      ]
+    }
+  ],
+  "digest": "f5d2b041ef6dfb7ff09b560596cb257c723f75c9de059905c38208484b522bce"
+}

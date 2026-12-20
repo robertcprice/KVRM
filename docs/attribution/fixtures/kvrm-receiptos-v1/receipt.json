@@ -1,0 +1,105 @@
+{
+  "anchors": [],
+  "candidates": [
+    {
+      "action_id": "issue_refund",
+      "agreement_q6": 1000000,
+      "confidence_q6": 920000,
+      "effective_confidence_q6": 920000,
+      "margin_q6": 470000,
+      "source": "synthetic_deterministic_selector:1.0.0"
+    },
+    {
+      "action_id": "request_human_review",
+      "agreement_q6": 1000000,
+      "confidence_q6": 450000,
+      "effective_confidence_q6": 450000,
+      "margin_q6": 0,
+      "source": "synthetic_deterministic_selector:1.0.0"
+    }
+  ],
+  "canonical": {
+    "excluded_from_digest": [
+      "produced_by",
+      "signatures",
+      "anchors",
+      "canonical"
+    ],
+    "float_quantization": "q6",
+    "in_digest": [
+      "receipt_version",
+      "decision",
+      "state_snapshot",
+      "registry",
+      "runtime_config",
+      "candidates",
+      "gate_trace",
+      "verdict",
+      "execution"
+    ],
+    "serializer": "kvrm-ai-receipt-0.1"
+  },
+  "decision": {
+    "case_id": "nosai-kvrm-receiptos-case-01",
+    "input_features": {
+      "account_verified": true,
+      "amount": 250,
+      "customer_id": "cust-001"
+    },
+    "requested_at": null
+  },
+  "execution": {
+    "output_hash": null,
+    "reason": null,
+    "status": "success"
+  },
+  "gate_trace": {
+    "admissible_count": 2,
+    "evaluated": [
+      {
+        "action_id": "issue_refund",
+        "passed": true
+      },
+      {
+        "action_id": "request_human_review",
+        "passed": true
+      }
+    ],
+    "status": "passed"
+  },
+  "produced_by": "kvrm-ai/0.1.0",
+  "receipt_id": "kvrx-f03661a42af5915ac4a0a8543acb0def8408e175557f8e28e6e679ae23c05968",
+  "receipt_version": "0.1",
+  "registry": {
+    "digest": "f5d2b041ef6dfb7ff09b560596cb257c723f75c9de059905c38208484b522bce",
+    "registry_name": "nosai-refund-router",
+    "version": "1.0.0"
+  },
+  "runtime_config": {
+    "calibrator": {
+      "name": "SyntheticDeterministicSelector",
+      "version": "1.0.0"
+    },
+    "config_digest": "809b6519be049675eae7b832c3afa323e06c39c972c29f392625a8026d13be91",
+    "fallback_action_id": "request_human_review",
+    "threshold": 0.6
+  },
+  "signatures": [],
+  "state_snapshot": {
+    "fetched_at": "2026-12-19T00:00:00Z",
+    "provider": "synthetic-order-store",
+    "provider_version": "1.0.0",
+    "state": {
+      "order_state": "delivered",
+      "refundable": true
+    }
+  },
+  "verdict": {
+    "abstained": false,
+    "confidence_q6": 920000,
+    "fallback_used": false,
+    "final_status": "executed",
+    "selected_action_id": "issue_refund",
+    "validation_reason": null
+  }
+}
