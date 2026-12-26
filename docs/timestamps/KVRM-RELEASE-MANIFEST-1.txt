@@ -1,0 +1,25 @@
+KVRM release manifest
+date: 2026-12-26
+repository: https://github.com/robertcprice/KVRM
+
+release v0.1.0
+  commit ae6888ed67ad0b0237583b9261b951999a3932a8
+  tree 1f3a761b44d98b5429018bec114d01d34acc6b7e
+  sha256 5a48b7dcfe73f666fb7773f90c3c7b9e1a423634ee4112b772ca85ba4e8e390c  KVRM-paper-v0.1.0.pdf
+
+release v0.1.1
+  commit e77d987aba6410faab29f9f8b543329f1f7b2642
+  tree 9e661485840359705ab765853110df3dd009d7d6
+  sha256 18163fab271787f6b87b97d5ab64aa4581b3bbd583c347f5a10fc8f72e308fa4  KVRM-paper-v0.1.1.pdf
+
+fix KVRM-COR-003
+  commit d66aa464efdfab51bbe6a1dab006ffa10e5ad3d1
+  tree 893aa364843ddd3aa9ef00472b62916579090127
+
+sha256 bb605f94a7b421038606f49fd7e62c7ed9843b6036701e987a64d8543a3f26aa  docs/specs/DECISION_RECEIPT_SPEC.md
+sha256 eb6928a2e2657b419d55aec9adf97d945550eadc027ac943cea736db7ed3e2df  docs/attribution/KVRM-ATTRIBUTION-INVENTORY-v1.md
+sha256 568d3ee11b6c532c1def9cbf218d73754a0705f25817fd4ef5bd66b2e341b91b  docs/attribution/KVRM-ATTRIBUTION-INVENTORY-v1.json
+sha256 27a6e09d7c9263841e5af411b9eb2786b8455a80cf90eb79e6d2f94865b23b32  docs/attribution/fixtures/kvrm-receiptos-v1/MANIFEST.json
+
+A Bitcoin timestamp on this file shows that it existed no later than the block.
+It does not show who wrote it, that it is correct, or who was first.
