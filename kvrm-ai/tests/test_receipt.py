@@ -3,14 +3,20 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
 from kvrm_ai.receipt import (
+    RECEIPT_PREFIX,
+    _core_of,
     build_gate_trace,
     build_receipt,
     canonical_json,
+    hash_json,
     merge_state,
     quantize,
     verify_receipt,
@@ -180,3 +186,108 @@ def test_verify_replay_mismatch_detects_drift(runtime, supported_receipt):
     tampered["receipt_id"] = supported_receipt["receipt_id"]
     report = verify_receipt(tampered, registry=runtime.registry, runtime=runtime)
     assert report.status == VERIFY_PASS or report.status == VERIFY_FAIL_REPLAY
+
+
+# ------------------------------------------- KVRM-COR-003: no PASS for a check
+# that never ran
+
+
+def test_runtime_withheld_is_partial(runtime, supported_receipt):
+    report = verify_receipt(supported_receipt, registry=runtime.registry)
+    assert report.status == VERIFY_PARTIAL
+    assert {"replay", "scores"} <= set(report.not_run)
+    assert all(c["passed"] for c in report.checks)
+
+
+def test_full_verification_leaves_nothing_unrun(runtime, supported_receipt):
+    report = verify_receipt(supported_receipt, registry=runtime.registry, runtime=runtime)
+    assert report.status == VERIFY_PASS
+    assert report.not_run == []
+
+
+class _Runtime:
+    """The real runtime with a different selector used for score comparison."""
+
+    def __init__(self, inner, selector):
+        self._inner = inner
+        if selector is not None:
+            self.selector = selector
+
+    def decide_and_execute(self, decision_input):
+        return self._inner.decide_and_execute(decision_input)
+
+
+class _Raises:
+    def select(self, _):
+        raise RuntimeError("unavailable")
+
+
+class _Empty:
+    def select(self, _):
+        return []
+
+
+@pytest.mark.parametrize("selector", [None, _Raises(), _Empty()], ids=["missing", "raises", "no-candidates"])
+def test_scores_that_could_not_be_compared_are_partial(runtime, supported_receipt, selector):
+    report = verify_receipt(supported_receipt, registry=runtime.registry, runtime=_Runtime(runtime, selector))
+    assert report.status == VERIFY_PARTIAL
+    assert report.not_run == ["scores"]
+
+
+def _edited(receipt, **changes):
+    """A self-consistent receipt with other content, as an unsigned receipt allows."""
+    edited = json.loads(json.dumps(receipt)) | changes
+    edited["receipt_id"] = RECEIPT_PREFIX + hash_json(_core_of(edited))
+    return edited
+
+
+def test_missing_gate_trace_is_partial(runtime, supported_receipt):
+    report = verify_receipt(_edited(supported_receipt, gate_trace={}), registry=runtime.registry, runtime=runtime)
+    assert (report.status, report.not_run) == (VERIFY_PARTIAL, ["gate_trace"])
+
+
+def test_shortened_gate_trace_fails_replay(runtime, supported_receipt):
+    trace = supported_receipt["gate_trace"]
+    for kept in ([], trace["evaluated"][:-1]):
+        receipt = _edited(supported_receipt, gate_trace=trace | {"evaluated": kept})
+        assert verify_receipt(receipt, registry=runtime.registry, runtime=runtime).status == VERIFY_FAIL_REPLAY
+
+
+def test_every_recorded_score_is_compared(runtime, supported_receipt):
+    """A second entry for the same action must not hide the first."""
+    first = supported_receipt["candidates"][0]
+    changed = first | {"confidence_q6": first["confidence_q6"] - 500_000}
+    receipt = _edited(supported_receipt, candidates=[changed, *supported_receipt["candidates"]])
+    assert verify_receipt(receipt, registry=runtime.registry, runtime=runtime).status == VERIFY_FAIL_REPLAY
+
+
+@pytest.mark.parametrize("entry", [None, {"confidence_q6": 0}, {"action_id": "a", "effective_confidence_q6": 1}])
+def test_candidates_that_cannot_be_compared_are_partial(runtime, supported_receipt, entry):
+    receipt = _edited(supported_receipt, candidates=[*supported_receipt["candidates"], entry])
+    for kwargs in ({}, {"registry": runtime.registry}, {"registry": runtime.registry, "runtime": runtime}):
+        report = verify_receipt(receipt, **kwargs)
+        assert report.status == VERIFY_PARTIAL
+        assert "scores" in report.not_run
+
+
+NOSAI_FIXTURE = Path(__file__).parents[2] / "docs" / "attribution" / "fixtures" / "kvrm-receiptos-v1"
+
+
+@pytest.mark.skipif(not NOSAI_FIXTURE.exists(), reason="fixture ships with the monorepo only")
+def test_nosai_receiptos_runs_are_told_apart_by_status():
+    """Runs 01 and 02 both said PASS before the fix; the status now separates them.
+
+    The published fixture stays as it was. Runs 01 and 03 must still match it
+    exactly, and in run 02 only the status, message and not_run may differ.
+    """
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(p for p in sys.path if p)}
+    code = "import json, run_kvrm_reference as r; print(json.dumps(r.evaluate_all_runs()))"
+    out = subprocess.run([sys.executable, "-c", code], cwd=NOSAI_FIXTURE, env=env, capture_output=True, text=True, check=True)
+    now = json.loads(out.stdout)["runs"]
+    published = json.loads((NOSAI_FIXTURE / "expected_kvrm_results.json").read_text())["runs"]
+
+    assert [r["kvrm_ai_report"]["status"] for r in now] == [VERIFY_PASS, VERIFY_PARTIAL, VERIFY_FAIL_INTEGRITY]
+    assert now[0] == published[0]
+    assert now[2] == published[2]
+    assert now[1]["four_column_checks"] == published[1]["four_column_checks"]
+    assert now[1]["kvrm_ai_report"]["not_run"] == ["replay", "scores"]

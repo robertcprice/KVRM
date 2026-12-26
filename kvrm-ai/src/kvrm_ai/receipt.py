@@ -15,6 +15,7 @@ import copy
 import hashlib
 import json
 from dataclasses import dataclass, field
+from itertools import zip_longest
 from typing import Any
 
 from kvrm_core.registry import compute_registry_digest
@@ -228,15 +229,52 @@ class VerificationReport:
     status: str
     checks: list[dict[str, Any]] = field(default_factory=list)
     message: str | None = None
+    # Checks that apply to this receipt but were not performed. A report with
+    # anything here is never PASS.
+    not_run: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
-        return {"status": self.status, "checks": self.checks, "message": self.message}
+        report = {"status": self.status, "checks": self.checks, "message": self.message}
+        if self.not_run:
+            report["not_run"] = self.not_run
+        return report
 
 
 def _fail(report: VerificationReport, check: str, message: str, status: str = VERIFY_FAIL_INTEGRITY) -> VerificationReport:
     report.checks.append({"check": check, "passed": False, "message": message})
     report.status = status
+    report.not_run = []  # the failure is the result; verification stopped here
     return report
+
+
+def _recorded_scores(receipt: dict[str, Any]) -> tuple[list[tuple[str, int]], bool]:
+    """Recorded (action_id, confidence_q6) pairs, and whether every score is comparable.
+
+    An action may appear more than once, so this stays a list. A candidate that
+    is malformed, or that records other q6 scores without `confidence_q6`,
+    cannot be compared.
+    """
+    scores: list[tuple[str, int]] = []
+    comparable = True
+    for entry in receipt.get("candidates") or []:
+        if not isinstance(entry, dict) or not isinstance(entry.get("action_id"), str):
+            comparable = False
+        elif isinstance(entry.get("confidence_q6"), int):
+            scores.append((entry["action_id"], entry["confidence_q6"]))
+        elif any(key.endswith("_q6") for key in entry):
+            comparable = False
+    return scores, comparable
+
+
+def _optional_checks(receipt: dict[str, Any]) -> list[str]:
+    """Checks that apply only when the receipt records something to compare."""
+    checks = []
+    scores, comparable = _recorded_scores(receipt)
+    if scores or not comparable:
+        checks.append("scores")
+    if (receipt.get("execution") or {}).get("output_hash"):
+        checks.append("execution")
+    return checks
 
 
 def verify_receipt(
@@ -250,7 +288,12 @@ def verify_receipt(
     - `registry`: the registry to check against. Missing registry → the
       structure is checked but replay is impossible (VERIFY_PARTIAL).
     - `runtime`: optional KVRMRuntime used to replay the decision and compare
-      the verdict. If absent, the gate trace is re-evaluated directly.
+      the verdict. If absent, only the gate trace is re-evaluated and the
+      best possible result is VERIFY_PARTIAL.
+
+    PASS means every check that applies to the receipt ran and succeeded. A
+    check that applies but could not run is listed in `not_run`, and the status
+    is VERIFY_PARTIAL (KVRM-COR-003).
     """
     report = VerificationReport(status=VERIFY_PASS)
 
@@ -267,6 +310,7 @@ def verify_receipt(
     if registry is None:
         report.status = VERIFY_PARTIAL
         report.checks.append({"check": "registry", "passed": False, "message": "no registry supplied; replay impossible"})
+        report.not_run = ["registry", "gate_trace", "replay", *_optional_checks(receipt)]
         report.message = "structure and digest valid; registry required for full verification"
         return report
 
@@ -279,18 +323,23 @@ def verify_receipt(
     # 4. gate trace replay
     merged = merge_state(receipt["decision"]["input_features"], receipt.get("state_snapshot"))
     recorded_trace = receipt.get("gate_trace")
-    if recorded_trace:
+    if not recorded_trace:
+        report.not_run.append("gate_trace")
+    else:
         replayed = build_gate_trace(registry, merged)
+        recorded_actions = recorded_trace.get("evaluated", [])
         mismatches = [
-            (a, b) for a, b in zip(replayed["evaluated"], recorded_trace.get("evaluated", []))
-            if a["action_id"] != b.get("action_id") or a["passed"] != b.get("passed")
+            (a, b) for a, b in zip_longest(replayed["evaluated"], recorded_actions, fillvalue={})
+            if a.get("action_id") != b.get("action_id") or a.get("passed") != b.get("passed")
         ]
         if mismatches:
             return _fail(report, "gate_trace", f"support gate replay differs on {len(mismatches)} action(s)", VERIFY_FAIL_REPLAY)
         report.checks.append({"check": "gate_trace", "passed": True, "message": "support gate re-evaluates identically"})
 
     # 5. full pipeline replay (optional runtime)
-    if runtime is not None:
+    if runtime is None:
+        report.not_run += ["replay", *_optional_checks(receipt)]
+    else:
         merged = merge_state(receipt["decision"]["input_features"], receipt.get("state_snapshot"))
         proposed_action = receipt.get("decision", {}).get("proposed_action")
         try:
@@ -338,37 +387,54 @@ def verify_receipt(
         except Exception as exc:  # noqa: BLE001 — any replay failure is reported honestly
             return _fail(report, "replay", f"replay raised {type(exc).__name__}: {exc}", VERIFY_FAIL_REPLAY)
 
-        recorded_scores = {c["action_id"]: c for c in receipt.get("candidates", [])}
-        if recorded_scores and hasattr(runtime, "selector"):
+        recorded_scores, comparable = _recorded_scores(receipt)
+        if recorded_scores or not comparable:
+            unmatched = [] if comparable else ["a candidate without a comparable score"]
             try:
                 select_input = DecisionInput(case_id=receipt["decision"]["case_id"], features=merged)
-                fresh_candidates = runtime.selector.select(select_input)
-                for cand in fresh_candidates:
-                    entry = recorded_scores.get(cand.action_id)
-                    if not entry:
+                fresh: dict[str, list[int]] = {}
+                for cand in runtime.selector.select(select_input):
+                    if cand.confidence is not None:
+                        fresh.setdefault(cand.action_id, []).append(quantize(cand.confidence))
+                for action_id, recorded_q6 in recorded_scores:
+                    pool = fresh.get(action_id)
+                    if not pool:
+                        unmatched.append(action_id)
                         continue
-                    if entry.get("confidence_q6") is not None and cand.confidence is not None:
-                        delta = abs(entry["confidence_q6"] - quantize(cand.confidence))
-                        if delta > 1:
-                            return _fail(
-                                report,
-                                "scores",
-                                f"candidate {cand.action_id} confidence q6 drift {delta}",
-                                VERIFY_FAIL_REPLAY,
-                            )
+                    nearest = min(pool, key=lambda q6: abs(q6 - recorded_q6))
+                    delta = abs(nearest - recorded_q6)
+                    if delta > 1:
+                        return _fail(
+                            report,
+                            "scores",
+                            f"candidate {action_id} confidence q6 drift {delta}",
+                            VERIFY_FAIL_REPLAY,
+                        )
+                    pool.remove(nearest)
             except Exception as exc:  # noqa: BLE001
                 report.checks.append({"check": "scores", "passed": False, "message": f"score comparison skipped: {type(exc).__name__}"})
+                report.not_run.append("scores")
             else:
-                report.checks.append({"check": "scores", "passed": True, "message": "candidate scores within q6 tolerance"})
+                if unmatched:
+                    report.checks.append({"check": "scores", "passed": False, "message": f"no replayed score for: {', '.join(unmatched)}"})
+                    report.not_run.append("scores")
+                else:
+                    report.checks.append({"check": "scores", "passed": True, "message": "candidate scores within q6 tolerance"})
 
     # 6. execution output hash (v0.1: verified only when output is included and runtime exposes it)
     execution = receipt.get("execution") or {}
     if execution.get("output_hash") and runtime is not None:
         result = getattr(replay, "execution_result", None)
-        if result and result.output:
+        if result and result.output is not None:
             if hash_json(result.output) != execution["output_hash"]:
                 return _fail(report, "execution", "execution output hash mismatch", VERIFY_FAIL_REPLAY)
             report.checks.append({"check": "execution", "passed": True, "message": "execution output hash matches"})
+        else:
+            report.not_run.append("execution")
 
-    report.message = "receipt verified"
+    if report.not_run:
+        report.status = VERIFY_PARTIAL
+        report.message = f"no check failed, but not every check ran; not run: {', '.join(report.not_run)}"
+    else:
+        report.message = "receipt verified"
     return report

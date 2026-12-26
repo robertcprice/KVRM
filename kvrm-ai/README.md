@@ -62,7 +62,8 @@ independent verifier can replay. `kvrm verify` returns:
 - `PASS` — digest valid, registry matches, gate re-evaluates, verdict reproduces
 - `FAIL_INTEGRITY` — content tampered or registry mismatch
 - `FAIL_REPLAY` — the pipeline no longer reproduces the recorded verdict
-- `VERIFY_PARTIAL` — structure valid; registry not supplied
+- `VERIFY_PARTIAL` — no check failed, but some did not run (registry or runtime
+  not supplied); the report lists them in `not_run`
 
 ## Testing
 

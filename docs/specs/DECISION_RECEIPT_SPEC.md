@@ -245,12 +245,13 @@ implementation differences while making tampering with scores detectable.
 **Verification semantics** (what `kvrm verify` reports):
 
 - `PASS` — digest valid, registry matches, gate trace re-evaluates identically,
-  verdict reproduces.
+  verdict reproduces, and every other check that applies to the receipt ran.
 - `FAIL_INTEGRITY` — digest or registry mismatch (content tampered).
 - `FAIL_REPLAY` — digest valid but the pipeline no longer reproduces the
   verdict (registry or runtime drifted; investigation required).
-- `VERIFY_PARTIAL` — registry not available to the verifier; structure and
-  digest check, replay impossible (honest "cannot verify").
+- `VERIFY_PARTIAL` — no check failed, but at least one that applies was not
+  run, for example because the registry or runtime was not available to the
+  verifier. The report names the checks that did not run.
 
 ## 7. Verification algorithm (`kvrm verify receipt.json --registry reg.json`)
 
